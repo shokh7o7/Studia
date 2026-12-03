@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studia | Learn new skills, one lesson at a time</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+  <div class="loader">
+    <div class="loader-inner">
+      <svg class="loader-ring" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52"/>
+        <circle cx="60" cy="60" r="52" id="loaderRing"/>
+      </svg>
+      <svg class="loader-book" viewBox="0 0 48 48">
+        <path class="page-left" d="M24 12c-4-3-10-4-16-3v26c6-1 12 0 16 3z"/>
+        <path class="page-right" d="M24 12c4-3 10-4 16-3v26c-6-1-12 0-16 3z"/>
+        <path class="page-flip" d="M24 12c4-3 10-4 16-3v26c-6-1-12 0-16 3z"/>
+      </svg>
+      <b class="loader-count" id="loaderCount">0%</b>
+      <p class="loader-text">Preparing your lessons</p>
+    </div>
+  </div>
+
+  <input type="checkbox" id="navToggle" hidden>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>
+        </span>
+        studia
+      </a>
+      <nav class="nav">
+        <a href="#learning">My learning</a>
+        <a href="#courses">Courses</a>
+        <a href="#progress">Progress</a>
+        <a href="#instructors">Instructors</a>
+      </nav>
+      <div class="header-right">
+        <span class="streak-chip" id="streakChip">
+          <svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>
+          <b id="streakCount">0</b> day streak
+        </span>
+        <span class="avatar" title="Aziza Karimova">AK</span>
+        <label for="navToggle" class="burger" aria-label="Menu"><span></span><span></span></label>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="hero-tag hero-in"><i></i>Welcome back, Aziza</span>
+          <h1 class="hero-in">Learn new skills, <span class="marker">one lesson</span> at a time.</h1>
+          <p class="hero-in">Short video lessons from people who do the work every day. Learn at your own speed and watch your progress grow week by week.</p>
+          <div class="hero-buttons hero-in">
+            <a href="#player" class="btn btn-dark" id="heroContinue">
+              <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+              Continue learning
+            </a>
+            <a href="#courses" class="btn btn-light">Browse courses</a>
+          </div>
+          <div class="hero-stats hero-in">
+            <div><b data-count="6">0</b><span>courses</span></div>
+            <div><b data-count="48">0</b><span>video lessons</span></div>
+            <div><b data-count="4">0</b><span>instructors</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1758611971270-89ce7ed506e1?auto=format&fit=crop&w=1000&q=80" alt="Student learning on a laptop and taking notes">
+          </div>
+          <div class="float-card float-progress">
+            <svg class="mini-ring" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18"/>
+              <circle cx="22" cy="22" r="18" id="heroRing"/>
+            </svg>
+            <div>
+              <small>Current course</small>
+              <b id="heroCourse">Modern JavaScript</b>
+              <span id="heroPercent">0% complete</span>
+            </div>
+          </div>
+          <div class="float-card float-next">
+            <span class="float-icon"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>
+            <div>
+              <small>Up next</small>
+              <b id="heroNext">Functions</b>
+            </div>
+          </div>
+          <div class="float-card float-week">
+            <div class="week-bars" id="heroBars"></div>
+            <small>This week</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="learning">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">My learning</span>
+            <h2>Pick up where you left off</h2>
+          </div>
+          <p class="section-note">Your enrolled courses. Progress saves in this browser automatically.</p>
+        </div>
+        <div class="learning-grid reveal" id="learningGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="player">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Lesson player</span>
+            <h2 id="playerCourse">Modern JavaScript from Zero</h2>
+          </div>
+          <div class="course-progress-inline">
+            <span id="playerDone">0 of 8 lessons</span>
+            <div class="bar"><span id="playerBar"></span></div>
+          </div>
+        </div>
+
+        <div class="player-layout reveal">
+          <div class="player-main">
+            <div class="video" id="video">
+              <img id="videoPoster" src="https://images.unsplash.com/photo-1756830231350-3b501f63c5c1?auto=format&fit=crop&w=1200&q=80" alt="Lesson cover">
+              <div class="video-shade"></div>
+              <button class="play-btn" id="playBtn" aria-label="Play lesson">
+                <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+              </button>
+              <div class="video-bottom">
+                <span class="video-time" id="videoTime">0:00 / 0:00</span>
+                <div class="video-track" id="videoTrack"><span id="videoFill"></span></div>
+              </div>
+            </div>
+            <div class="lesson-info">
+              <div>
+                <span class="lesson-number" id="lessonNumber">Lesson 1</span>
+                <h3 id="lessonTitle">Lesson title</h3>
+                <p id="lessonText">Lesson text</p>
+              </div>
+              <div class="lesson-actions">
+                <button class="btn btn-light btn-small" id="prevLesson">
+                  <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                  Previous
+                </button>
+                <button class="btn btn-dark btn-small" id="completeBtn">
+                  <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>Mark as complete</span>
+                </button>
+                <button class="btn btn-light btn-small" id="nextLesson">
+                  Next
+                  <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lesson-list">
+            <div class="lesson-list-head">
+              <h3>Course content</h3>
+              <span id="lessonHours">0 min</span>
+            </div>
+            <div id="lessonList"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Courses</span>
+            <h2>Find your next course</h2>
+          </div>
+          <p class="section-note" id="courseCount">6 courses</p>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="chips" id="chips">
+            <button class="chip active" data-cat="all">All</button>
+            <button class="chip" data-cat="dev">Development</button>
+            <button class="chip" data-cat="design">Design</button>
+            <button class="chip" data-cat="data">Data</button>
+            <button class="chip" data-cat="business">Business</button>
+          </div>
+          <div class="toolbar-right">
+            <label class="search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input type="text" id="searchInput" placeholder="Search courses" autocomplete="off">
+            </label>
+            <div class="dropdown" id="levelBox">
+              <button class="dropdown-btn" id="levelBtn">
+                <span>Level: <b id="levelLabel">Any</b></span>
+                <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="dropdown-menu">
+                <button data-level="all" class="active">Any</button>
+                <button data-level="Beginner">Beginner</button>
+                <button data-level="Intermediate">Intermediate</button>
+                <button data-level="Advanced">Advanced</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-grid" id="courseGrid"></div>
+        <div class="empty" id="emptyState" hidden>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8.5 11h5"/></svg>
+          <h3>No courses found</h3>
+          <p>Try another word, category or level.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="progress">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Student progress</span>
+            <h2>Your learning at a glance</h2>
+          </div>
+          <p class="section-note">Everything here updates the moment you finish a lesson.</p>
+        </div>
+
+        <div class="dash">
+          <div class="card overall reveal">
+            <h3>Overall progress</h3>
+            <div class="big-ring">
+              <svg viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="66"/>
+                <circle cx="80" cy="80" r="66" id="overallRing"/>
+              </svg>
+              <div><b id="overallValue">0%</b><small>of enrolled lessons</small></div>
+            </div>
+            <p class="overall-note" id="overallNote"></p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="card stat reveal">
+              <span class="stat-icon icon-violet"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <b id="statLessons">0</b>
+              <small>Lessons finished</small>
+            </div>
+            <div class="card stat reveal">
+              <span class="stat-icon icon-lime"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <b id="statHours">0h</b>
+              <small>Time learned</small>
+            </div>
+            <div class="card stat reveal">
+              <span class="stat-icon icon-orange"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg></span>
+              <b id="statStreak">0</b>
+              <small>Day streak</small>
+            </div>
+            <div class="card stat reveal">
+              <span class="stat-icon icon-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg></span>
+              <b id="statCerts">0</b>
+              <small>Certificates</small>
+            </div>
+          </div>
+
+          <div class="card weekly reveal">
+            <div class="card-head">
+              <h3>Weekly activity</h3>
+              <span id="weekTotal">0 min</span>
+            </div>
+            <div class="chart" id="weekChart"></div>
+          </div>
+
+          <div class="card per-course reveal">
+            <div class="card-head">
+              <h3>Course progress</h3>
+            </div>
+            <div id="courseProgress"></div>
+          </div>
+
+          <div class="card badges reveal">
+            <div class="card-head">
+              <h3>Achievements</h3>
+              <span id="badgeCount">0 of 4</span>
+            </div>
+            <div class="badge-grid" id="badgeGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="instructors">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Instructors</span>
+            <h2>Learn from people who do the work</h2>
+          </div>
+          <p class="section-note">Each instructor teaches what they use in their own job every day.</p>
+        </div>
+        <div class="teacher-grid" id="teacherGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>
+        </span>
+        studia
+      </a>
+      <nav class="footer-nav">
+        <a href="#learning">My learning</a>
+        <a href="#courses">Courses</a>
+        <a href="#progress">Progress</a>
+        <a href="#instructors">Instructors</a>
+      </nav>
+      <p>&copy; 2026 Studia · Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+    </div>
+  </footer>
+
+  <div class="modal" id="courseModal">
+    <div class="modal-box">
+      <button class="close-btn" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="modal-cover"><img id="modalImage" src="favicon.svg" alt=""></div>
+      <div class="modal-body">
+        <div class="modal-tags" id="modalTags"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <div class="modal-teacher" id="modalTeacher"></div>
+        <h3 class="modal-sub">Lessons</h3>
+        <ol class="syllabus" id="modalLessons"></ol>
+        <div class="modal-foot">
+          <div><small>Price</small><b id="modalPrice"></b></div>
+          <button class="btn btn-dark" id="modalAction">Enroll now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+    <span></span>
+  </div>
+
+  <div class="alert" id="alert">
+    <div class="alert-box">
+      <span class="alert-icon" id="alertIcon"></span>
+      <h3 id="alertTitle"></h3>
+      <p id="alertText"></p>
+      <button class="btn btn-dark" id="alertButton">Got it</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
